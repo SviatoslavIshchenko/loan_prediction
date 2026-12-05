@@ -2,20 +2,20 @@
 from pathlib import Path
 import joblib
 
-# Шлях до папки зі збереженою моделлю
+# Path to the saved model directory
 MODEL_DIR = Path(__file__).resolve().parent / "ml_models"
 
-# Завантаження навченої моделі разом із Pipeline
+# Load the trained model pipeline
 model = joblib.load(
     MODEL_DIR / "loan_logistic_pipeline.pkl"
 )
 
-# Завантаження списку предикторів
+# Load the predictor list
 features = joblib.load(
     MODEL_DIR / "features.pkl"
 )
 
-# Завантаження порогу класифікації
+# Load the classification threshold
 threshold = joblib.load(
     MODEL_DIR / "threshold.pkl"
 )

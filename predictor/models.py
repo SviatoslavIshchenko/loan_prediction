@@ -2,28 +2,28 @@ from django.db import models
 
 class LoanPrediction(models.Model):
 
-    # Характеристики позичальника
+    # Applicant characteristics
     gender = models.CharField(max_length=10)
     married = models.CharField(max_length=5)
     dependents = models.CharField(max_length=5)
     education = models.CharField(max_length=20)
     self_employed = models.CharField(max_length=5)
 
-    # Фінансові характеристики
+    # Financial characteristics
     applicant_income = models.FloatField()
     coapplicant_income = models.FloatField()
     loan_amount = models.FloatField()
     loan_amount_term = models.IntegerField()
 
-    # Кредитна історія та місцевість
+    # Credit history and property area
     credit_history = models.IntegerField()
     property_area = models.CharField(max_length=20)
 
-    # Результати прогнозування
+    # Prediction results
     probability = models.FloatField()
     prediction = models.IntegerField()
 
-    # Дата та час створення прогнозу
+    # Prediction creation timestamp
     created_at = models.DateTimeField(auto_now_add=True)
 
     @property
@@ -42,5 +42,5 @@ class LoanPrediction(models.Model):
         return round(self.probability * 100, 2)
 
     def __str__(self):
-        return f"Заявка №{self.id}"
+        return f"Application #{self.id}"
 

@@ -15,34 +15,34 @@ from openpyxl.styles import Font, PatternFill, Alignment
 
 def predict_loan(request):
 
-    # Початкові значення для шаблону
+    # Initial template values
     prediction = None
     probability = None
     error_message = None
 
-    # Перевіряємо, чи користувач надіслав форму
+    # Check whether the form was submitted
     if request.method == "POST":
 
-        # Отримуємо дані з форми
+        # Get form data
         form = LoanPredictionForm(request.POST)
 
-        # Перевіряємо правильність введених даних
+        # Validate submitted data
         if form.is_valid():
 
             data = form.cleaned_data.copy()
 
-            # Розрахунок сукупного доходу
+            # Calculate total income
             total_income = (
                 data["ApplicantIncome"]
                 + data["CoapplicantIncome"]
             )
 
-            # Розрахунок LoanIncomeRatio
+            # Calculate LoanIncomeRatio
             data["LoanIncomeRatio"] = (
                 data["LoanAmount"] / total_income
             )
 
-            # Перетворення числових категорій
+            # Convert numerical categories
             data["Credit_History"] = float(
                 data["Credit_History"]
             )
@@ -51,23 +51,23 @@ def predict_loan(request):
                 data["Loan_Amount_Term"]
             )
 
-            # Формування DataFrame
+            # Build the DataFrame
             input_df = pd.DataFrame(
                 [data],
                 columns=features
             )
 
-            # Прогнозування
+            # Prediction
             probability = float(
                 model.predict_proba(input_df)[0, 1]
             )
 
-            # Застосування порогу класифікації
+            # Apply classification threshold
             prediction = int(
                 probability >= float(threshold)
             )
 
-            # Збереження результату прогнозування в базу даних
+            # Save prediction result to the database
             LoanPrediction.objects.create(
                 gender=data["Gender"],
                 married=data["Married"],
@@ -89,14 +89,14 @@ def predict_loan(request):
 
         else:
             error_message = (
-                "Перевірте правильність введених даних."
+                "Please check the information entered."
             )
 
     else:
-        # Якщо сторінку відкрито вперше
+        # When the page is opened initially
         form = LoanPredictionForm()
 
-    # Дані, які передаємо у HTML-шаблон
+    # Data passed to the HTML template
     context = {
         "form": form,
         "prediction": prediction,
@@ -115,22 +115,22 @@ def predict_loan(request):
         context
     )
 
-# Сторінка історії прогнозів
+# Prediction history page
 def history(request):
 
-    # Отримуємо всі прогнози з бази даних
+    # Retrieve all predictions from the database
     predictions = LoanPrediction.objects.all().order_by("-created_at")
 
-    # Загальна кількість прогнозів
+    # Total number of predictions
     total = predictions.count()
 
-    # Кількість прогнозованих схвалень
+    # Number of predicted approvals
     approved = predictions.filter(prediction=1).count()
 
-    # Кількість прогнозованих відмов
+    # Number of predicted rejections
     rejected = predictions.filter(prediction=0).count()
 
-    # Дані для HTML-шаблону
+    # Data for the HTML template
     context = {
         "predictions": predictions,
         "total": total,
@@ -144,37 +144,37 @@ def history(request):
         context
     )
 
-# Сторінка коефіцієнтів Logistic Regression
+# Logistic Regression coefficient page
 def feature_importance(request):
-    # Отримуємо назви ознак після обробки
+    # Get preprocessed feature names
     preprocessor = model.named_steps["preprocessor"]
     feature_names = preprocessor.get_feature_names_out()
 
-    # Отримуємо коефіцієнти Logistic Regression
+    # Get Logistic Regression coefficients
     classifier = model.named_steps["classifier"]
     coefficients = classifier.coef_[0]
 
-    # Зрозумілі назви факторів
+    # Human-readable feature names
     factor_names = {
-        "Gender": "Стать",
-        "Married": "Сімейний стан",
-        "Dependents": "Кількість утриманців",
-        "Education": "Освіта",
-        "Self_Employed": "Самозайнятість",
-        "ApplicantIncome": "Дохід заявника",
-        "CoapplicantIncome": "Дохід співзаявника",
-        "LoanAmount": "Сума кредиту",
-        "Loan_Amount_Term": "Термін кредитування",
-        "Credit_History": "Кредитна історія",
-        "Property_Area": "Тип місцевості",
-        "LoanIncomeRatio": "Співвідношення кредиту до доходу",
+        "Gender": "Gender",
+        "Married": "Marital Status",
+        "Dependents": "Number of Dependents",
+        "Education": "Education",
+        "Self_Employed": "Self-Employed",
+        "ApplicantIncome": "Applicant Income",
+        "CoapplicantIncome": "Coapplicant Income",
+        "LoanAmount": "Loan Amount",
+        "Loan_Amount_Term": "Loan Term",
+        "Credit_History": "Credit History",
+        "Property_Area": "Property Area",
+        "LoanIncomeRatio": "Loan-to-Income Ratio",
     }
 
-    # Групуємо коефіцієнти за початковими факторами
+    # Group coefficients by original features
     grouped = {name: [] for name in factor_names}
 
     for feature, coefficient in zip(feature_names, coefficients):
-        # Прибираємо префікси num__ та cat__
+        # Remove num__ and cat__ prefixes
         feature = feature.split("__", 1)[-1]
 
         for name in factor_names:
@@ -182,7 +182,7 @@ def feature_importance(request):
                 grouped[name].append(abs(coefficient))
                 break
 
-    # Обчислюємо середнє абсолютне значення
+    # Calculate mean absolute coefficients
     importance = []
 
     for name, values in grouped.items():
@@ -194,7 +194,7 @@ def feature_importance(request):
                 "value": round(average, 6)
             })
 
-    # Сортуємо за спаданням
+    # Sort in descending order
     importance.sort(
         key=lambda item: item["value"],
         reverse=True
@@ -229,28 +229,28 @@ def export_csv(request):
         'attachment; filename="loan_predictions.csv"'
     )
 
-    # Для правильного відображення кирилиці в Excel
+    # Ensure UTF-8 compatibility in Excel
     response.write("\ufeff")
 
     writer = csv.writer(response, delimiter=";")
 
     writer.writerow([
         "ID",
-        "Дата",
-        "Стать",
-        "Сімейний стан",
-        "Кількість утриманців",
-        "Освіта",
-        "Самозайнятість",
-        "Дохід заявника",
-        "Дохід співзаявника",
-        "Сума кредиту",
-        "Термін кредитування",
-        "Кредитна історія",
-        "Тип місцевості",
-        "Кредит / дохід",
-        "Ймовірність",
-        "Результат"
+        "Date",
+        "Gender",
+        "Marital Status",
+        "Number of Dependents",
+        "Education",
+        "Self-Employed",
+        "Applicant Income",
+        "Coapplicant Income",
+        "Loan Amount",
+        "Loan Term",
+        "Credit History",
+        "Property Area",
+        "Loan-to-Income Ratio",
+        "Probability",
+        "Result"
     ])
 
     for item in predictions:
@@ -274,7 +274,7 @@ def export_csv(request):
                 ), 4
             ) if (item.applicant_income + item.coapplicant_income) > 0 else "",
             round(item.probability * 100, 2),
-            "Схвалено" if item.prediction == 1 else "Відхилено"
+            "Approved" if item.prediction == 1 else "Rejected"
         ])
 
     return response
@@ -284,15 +284,15 @@ def export_excel(request):
 
     workbook = Workbook()
     sheet = workbook.active
-    sheet.title = "Історія прогнозів"
+    sheet.title = "Prediction History"
 
     headers = [
-        "ID", "Дата", "Стать", "Сімейний стан",
-        "Кількість утриманців", "Освіта", "Самозайнятість",
-        "Дохід заявника", "Дохід співзаявника",
-        "Сума кредиту", "Термін кредитування",
-        "Кредитна історія", "Тип місцевості",
-        "Кредит / дохід", "Ймовірність (%)", "Результат"
+        "ID", "Date", "Gender", "Marital Status",
+        "Number of Dependents", "Education", "Self-Employed",
+        "Applicant Income", "Coapplicant Income",
+        "Loan Amount", "Loan Term",
+        "Credit History", "Property Area",
+        "Loan-to-Income Ratio", "Probability (%)", "Result"
     ]
 
     sheet.append(headers)
@@ -321,10 +321,10 @@ def export_excel(request):
             item.property_area,
             ratio,
             round(item.probability * 100, 2),
-            "Схвалено" if item.prediction == 1 else "Відхилено"
+            "Approved" if item.prediction == 1 else "Rejected"
         ])
 
-    # Оформлення заголовків
+    # Format headers
     for cell in sheet[1]:
         cell.font = Font(color="FFFFFF", bold=True)
         cell.fill = PatternFill(
@@ -334,7 +334,7 @@ def export_excel(request):
         )
         cell.alignment = Alignment(horizontal="center")
 
-    # Ширина стовпців
+    # Column widths
     for column in sheet.columns:
         letter = column[0].column_letter
         sheet.column_dimensions[letter].width = 22

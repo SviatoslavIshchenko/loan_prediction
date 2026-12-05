@@ -3,67 +3,67 @@ from django import forms
 class LoanPredictionForm(forms.Form):
 
     Gender = forms.ChoiceField(
-        label="Стать",
+        label="Gender",
         choices=[
-            ("Male", "Чоловіча"),
-            ("Female", "Жіноча")
+            ("Male", "Male"),
+            ("Female", "Female")
         ]
     )
 
     Married = forms.ChoiceField(
-        label="Сімейний стан",
+        label="Marital Status",
         choices=[
-            ("Yes", "Одружений / заміжня"),
-            ("No", "Неодружений / незаміжня")
+            ("Yes", "Married"),
+            ("No", "Not Married")
         ]
     )
 
     Dependents = forms.ChoiceField(
-        label="Кількість утриманців",
+        label="Number of Dependents",
         choices=[
             ("0", "0"),
             ("1", "1"),
             ("2", "2"),
-            ("3+", "3 або більше")
+            ("3+", "3 or more")
         ]
     )
 
     Education = forms.ChoiceField(
-        label="Освіта",
+        label="Education",
         choices=[
-            ("Graduate", "Вища освіта"),
-            ("Not Graduate", "Без вищої освіти")
+            ("Graduate", "Graduate"),
+            ("Not Graduate", "Not Graduate")
         ]
     )
 
     Self_Employed = forms.ChoiceField(
-        label="Самозайнятість",
+        label="Self-Employed",
         choices=[
-            ("Yes", "Так"),
-            ("No", "Ні")
+            ("Yes", "Yes"),
+            ("No", "No")
         ]
     )
 
     ApplicantIncome = forms.FloatField(
-        label="Дохід заявника",
+        label="Applicant Income",
         min_value=0
     )
 
     CoapplicantIncome = forms.FloatField(
-        label="Дохід співзаявника",
+        label="Coapplicant Income",
         min_value=0,
         initial=0
     )
 
     LoanAmount = forms.FloatField(
-        label="Сума кредиту",
+        label="Loan Amount",
         min_value=0.01
     )
 
     Loan_Amount_Term = forms.ChoiceField(
-        label="Термін кредитування (місяців)",
+        label="Loan Term (months)",
         choices=[
-            (str(months), f"{months} місяців")
+            (str(months), f"{months} months")
             for months in [
                 12, 36, 60, 84, 120, 180,
                 240, 300, 360, 480
@@ -73,19 +73,19 @@ class LoanPredictionForm(forms.Form):
     )
 
     Credit_History = forms.ChoiceField(
-        label="Кредитна історія",
+        label="Credit History",
         choices=[
-            ("1", "Позитивна"),
-            ("0", "Негативна")
+            ("1", "Positive"),
+            ("0", "Negative")
         ]
     )
 
     Property_Area = forms.ChoiceField(
-        label="Тип місцевості",
+        label="Property Area",
         choices=[
-            ("Urban", "Місто"),
-            ("Semiurban", "Передмістя"),
-            ("Rural", "Сільська місцевість")
+            ("Urban", "Urban"),
+            ("Semiurban", "Semiurban"),
+            ("Rural", "Rural")
         ]
     )
 
@@ -101,7 +101,7 @@ class LoanPredictionForm(forms.Form):
             and applicant_income + coapplicant_income <= 0
         ):
             raise forms.ValidationError(
-                "Сукупний дохід повинен бути більшим за нуль."
+                "Total income must be greater than zero."
             )
 
         return cleaned_data
