@@ -22,3 +22,6 @@ db.sqlite3
 # System files
 .DS_Store
 Thumbs.db
+
+# Generated machine learning artifacts
+/model_export/
