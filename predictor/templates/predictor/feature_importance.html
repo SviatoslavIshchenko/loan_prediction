@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     {% load static %}
     <meta charset="UTF-8">
-    <title>Важливість факторів</title>
+    <title>Model Coefficient Analysis</title>
 
     
     <link rel="stylesheet" href="{% static 'predictor/css/style.css' %}">
@@ -13,19 +13,19 @@
 <body class="importance-page">
 <div class="container">
 
-    <h1>Важливість факторів, що впливають на рішення про отримання кредиту</h1>
+    <h1>Loan Approval Model Coefficient Analysis</h1>
 
     <p>
-        Середні абсолютні значення коефіцієнтів
-        моделі Logistic Regression.
+        Mean absolute coefficients
+        of the Logistic Regression model.
     </p>
 
     <table>
         <thead>
             <tr>
                 <th>№</th>
-                <th>Фактор</th>
-                <th>Середнє абсолютне значення</th>
+                <th>Feature</th>
+                <th>Mean Absolute Coefficient</th>
             </tr>
         </thead>
 
@@ -41,13 +41,13 @@
     </table>
 
     <p>
-        Показник обчислюється як середнє абсолютне
-        значення коефіцієнтів, що належать одному фактору.
-        Він не є відсотком впливу на рішення про кредит.
+        This metric is calculated as the mean absolute
+        value of coefficients associated with each original feature.
+        It does not represent a percentage impact on loan approval.
     </p>
 
     <a href="{% url 'history' %}" class="button">
-        Повернутися до історії
+        Back to History
     </a>
 
 </div>

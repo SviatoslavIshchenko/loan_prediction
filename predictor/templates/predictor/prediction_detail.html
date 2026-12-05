@@ -1,143 +1,143 @@
 
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     {% load static %}
     <meta charset="UTF-8">
-    <title>Деталі прогнозу</title>
+    <title>Prediction Details</title>
     
     <link rel="stylesheet" href="{% static 'predictor/css/style.css' %}">
 </head>
 <body class="detail-page">
 <div class="container">
 
-    <h1>Деталі прогнозу №{{ prediction.id }}</h1>
+    <h1>Prediction Details #{{ prediction.id }}</h1>
 
     <p>
-        Дата:
+        Date:
         {{ prediction.created_at|date:"d.m.Y H:i" }}
     </p>
 
     <table>
         <tr>
-            <td>Стать</td>
+            <td>Gender</td>
             <td>
                 {% if prediction.gender == "Male" %}
-                    Чоловіча
+                    Male
                 {% else %}
-                    Жіноча
+                    Female
                 {% endif %}
             </td>
         </tr>
 
         <tr>
-            <td>Сімейний стан</td>
+            <td>Marital Status</td>
             <td>
                 {% if prediction.married == "Yes" %}
-                    Одружений / заміжня
+                    Married
                 {% else %}
-                    Неодружений / незаміжня
+                    Not Married
                 {% endif %}
             </td>
         </tr>
 
         <tr>
-            <td>Кількість утриманців</td>
+            <td>Number of Dependents</td>
             <td>{{ prediction.dependents }}</td>
         </tr>
 
         <tr>
-            <td>Освіта</td>
+            <td>Education</td>
             <td>
                 {% if prediction.education == "Graduate" %}
-                    Вища освіта
+                    Graduate
                 {% else %}
-                    Без вищої освіти
+                    Not Graduate
                 {% endif %}
             </td>
         </tr>
 
         <tr>
-            <td>Самозайнятість</td>
+            <td>Self-Employed</td>
             <td>
                 {% if prediction.self_employed == "Yes" %}
-                    Так
+                    Yes
                 {% else %}
-                    Ні
+                    No
                 {% endif %}
             </td>
         </tr>
 
         <tr>
-            <td>Дохід заявника</td>
+            <td>Applicant Income</td>
             <td>{{ prediction.applicant_income|floatformat:2 }}</td>
         </tr>
 
         <tr>
-            <td>Дохід співзаявника</td>
+            <td>Coapplicant Income</td>
             <td>{{ prediction.coapplicant_income|floatformat:2 }}</td>
         </tr>
 
         <tr>
-            <td>Сума кредиту</td>
+            <td>Loan Amount</td>
             <td>{{ prediction.loan_amount|floatformat:2 }}</td>
         </tr>
 
         <tr>
-            <td>Термін кредитування</td>
-            <td>{{ prediction.loan_amount_term }} міс.</td>
+            <td>Loan Term</td>
+            <td>{{ prediction.loan_amount_term }} months</td>
         </tr>
 
         <tr>
-            <td>Кредитна історія</td>
+            <td>Credit History</td>
             <td>
                 {% if prediction.credit_history == 1 %}
-                    Позитивна
+                    Positive
                 {% else %}
-                    Негативна
+                    Negative
                 {% endif %}
             </td>
         </tr>
 
         <tr>
-            <td>Тип місцевості</td>
+            <td>Property Area</td>
             <td>
                 {% if prediction.property_area == "Urban" %}
-                    Місто
+                    Urban
                 {% elif prediction.property_area == "Semiurban" %}
-                    Передмістя
+                    Semiurban
                 {% else %}
-                    Сільська місцевість
+                    Rural
                 {% endif %}
             </td>
         </tr>
 
         <tr>
-            <td>Співвідношення кредиту до доходу</td>
+            <td>Loan-to-Income Ratio</td>
             <td>
                 {{ prediction.loan_income_ratio|default_if_none:"—" }}
             </td>
         </tr>
 
         <tr>
-            <td>Ймовірність схвалення</td>
+            <td>Approval Probability</td>
             <td>{{ prediction.probability_percent }}%</td>
         </tr>
 
         <tr>
-            <td>Результат</td>
+            <td>Result</td>
             <td>
                 {% if prediction.prediction == 1 %}
-                    Схвалено
+                    Approved
                 {% else %}
-                    Відхилено
+                    Rejected
                 {% endif %}
             </td>
         </tr>
     </table>
 
     <a href="{% url 'history' %}" class="button">
-        Повернутися до історії прогнозів
+        Back to Prediction History
     </a>
 
 </div>

@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Історія прогнозів кредитування</title>
+    <title>Loan Prediction History</title>
 
     
     <link rel="stylesheet" href="{% static 'predictor/css/style.css' %}">
@@ -15,37 +15,37 @@
 
 <div class="container">
 
-    <h1>Історія прогнозів кредитування</h1>
+    <h1>Loan Prediction History</h1>
 
     <p class="description">
-        Перегляд результатів прогнозування схвалення кредитних заявок
-        на основі моделі Logistic Regression
+        View loan approval prediction results
+        based on the Logistic Regression model
     </p>
 
-    <!-- Статистика прогнозів -->
+    <!-- Prediction statistics -->
 
     <div class="stats">
 
         <div class="stat-card">
-            <h3>Усього прогнозів</h3>
+            <h3>Total Predictions</h3>
             <h2>{{ total }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>Прогнозовано схвалено</h3>
+            <h3>Predicted Approved</h3>
             <h2 class="approved">{{ approved }}</h2>
         </div>
 
         <div class="stat-card">
-            <h3>Прогнозовано відхилено</h3>
+            <h3>Predicted Rejected</h3>
             <h2 class="rejected">{{ rejected }}</h2>
         </div>
 
     </div>
 
-    <!-- Таблиця прогнозів -->
+    <!-- Prediction table -->
 
-    <h2>Збережені прогнози</h2>
+    <h2>Saved Predictions</h2>
 
     <div class="table-container">
 
@@ -53,13 +53,13 @@
 
             <thead>
                 <tr>
-                    <th>Дата</th>
-                    <th>Кредитна історія</th>
-                    <th>Сума кредиту</th>
-                    <th>Кредит / дохід</th>
-                    <th>Ймовірність</th>
-                    <th>Результат</th>
-                    <th>Деталі</th>
+                    <th>Date</th>
+                    <th>Credit History</th>
+                    <th>Loan Amount</th>
+                    <th>Loan-to-Income Ratio</th>
+                    <th>Probability</th>
+                    <th>Result</th>
+                    <th>Details</th>
                 </tr>
             </thead>
 
@@ -75,9 +75,9 @@
 
                     <td>
                         {% if item.credit_history == 1 %}
-                            Позитивна
+                            Positive
                         {% else %}
-                            Негативна
+                            Negative
                         {% endif %}
                     </td>
 
@@ -99,15 +99,15 @@
 
                     <td>
                         {% if item.prediction == 1 %}
-                            <span class="approved">Схвалено</span>
+                            <span class="approved">Approved</span>
                         {% else %}
-                            <span class="rejected">Відхилено</span>
+                            <span class="rejected">Rejected</span>
                         {% endif %}
                     </td>
 
                     <td>
                         <a href="{% url 'prediction_detail' item.id %}">
-                            Деталі
+                            Details
                         </a>
                     </td>
                 </tr>
@@ -116,7 +116,7 @@
 
                 <tr>
                     <td colspan="7" class="empty">
-                        Історія прогнозів поки порожня.
+                        No predictions have been saved yet.
                     </td>
                 </tr>
 
@@ -129,19 +129,19 @@
     </div>
 
     <a href="{% url 'predict' %}" class="button">
-        Повернутися до прогнозування
+        Back to Prediction Form
     </a>
 
     <a href="{% url 'feature_importance' %}" class="button">
-        Переглянути важливість факторів
+        View Model Coefficients
     </a>
 
     <a href="{% url 'export_csv' %}" class="button">
-        Експорт CSV
+        Export CSV
     </a>
 
     <a href="{% url 'export_excel' %}" class="button">
-        Експорт Excel
+        Export Excel
     </a>
 
 </div>

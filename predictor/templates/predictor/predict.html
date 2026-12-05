@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
     {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Прогнозування схвалення кредиту</title>
+    <title>Loan Approval Prediction</title>
 
     
     <link rel="stylesheet" href="{% static 'predictor/css/style.css' %}">
@@ -16,15 +16,15 @@
 
 <div class="container">
 
-    <h1>Прогнозування схвалення кредиту</h1>
+    <h1>Loan Approval Prediction</h1>
 
     <p class="subtitle">
-        Система оцінювання ймовірності схвалення кредитної заявки
-        на основі моделі машинного навчання Logistic Regression.
-        Заповніть характеристики позичальника для отримання прогнозу.
+        A system for estimating the probability of loan approval
+        using a Logistic Regression machine learning model.
+        Enter applicant information to generate a prediction.
     </p>
 
-    <h2>Дані позичальника</h2>
+    <h2>Applicant Information</h2>
 
     <form method="post">
         {% csrf_token %}
@@ -58,7 +58,7 @@
         {% endif %}
 
         <button type="submit" class="submit-btn">
-            Спрогнозувати схвалення кредиту
+            Predict Loan Approval
         </button>
 
     </form>
@@ -74,10 +74,10 @@
         {% if prediction == 1 %}
             <div class="result approved">
 
-                <h2>Кредит прогнозовано схвалено</h2>
+                <h2>Loan Predicted Approved</h2>
 
                 <p>
-                    Оцінена моделлю ймовірність схвалення:
+                    Estimated Approval Probability:
                 </p>
 
                 <div class="probability">
@@ -85,7 +85,7 @@
                 </div>
 
                 <p>
-                    Прогнозований клас: 1
+                    Predicted Class: 1
                 </p>
 
             </div>
@@ -93,10 +93,10 @@
         {% else %}
             <div class="result rejected">
 
-                <h2>Кредит прогнозовано відхилено</h2>
+                <h2>Loan Predicted Rejected</h2>
 
                 <p>
-                    Оцінена моделлю ймовірність схвалення:
+                    Estimated Approval Probability:
                 </p>
 
                 <div class="probability">
@@ -104,16 +104,16 @@
                 </div>
 
                 <p>
-                    Прогнозований клас: 0
+                    Predicted Class: 0
                 </p>
 
             </div>
         {% endif %}
 
         <p class="notice">
-            Використаний поріг класифікації: {{ threshold }}.
-            Результат є прогнозом статистичної моделі
-            та не становить реального рішення банку.
+            Classification Threshold: {{ threshold }}.
+            This result is a statistical model prediction
+            and does not constitute an actual lending decision.
         </p>
 
     {% endif %}
@@ -122,7 +122,7 @@
 
 <div class="history-link-wrapper">
     <a href="{% url 'history' %}" class="button">
-        Переглянути історію прогнозів
+        View Prediction History
     </a>
 </div>
 
