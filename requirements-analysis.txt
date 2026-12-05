@@ -1,0 +1,14 @@
+
+# Core application dependencies
+-r requirements.txt
+
+# Data visualization
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Machine learning
+xgboost==3.4.1
+
+# Jupyter environment
+notebook==7.6.6
+ipykernel==7.4.0
