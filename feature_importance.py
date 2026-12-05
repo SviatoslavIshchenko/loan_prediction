@@ -3,35 +3,35 @@ import joblib
 import pandas as pd
 from pathlib import Path
 
-# Шлях до збереженої моделі
+# Path to the saved model
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "predictor" / "ml_models"
 
-# Завантажуємо Pipeline
+# Load the pipeline
 model = joblib.load(MODEL_DIR / "loan_logistic_pipeline.pkl")
 
-# Отримуємо етапи Pipeline
+# Get pipeline steps
 preprocessor = model.named_steps["preprocessor"]
 classifier = model.named_steps["classifier"]
 
-# Назви ознак після обробки
+# Feature names after preprocessing
 feature_names = preprocessor.get_feature_names_out()
 
-# Коефіцієнти логістичної регресії
+# Logistic regression coefficients
 coefficients = classifier.coef_[0]
 
-# Формуємо таблицю
+# Build the table
 importance = pd.DataFrame({
-    "Ознака": feature_names,
-    "Коефіцієнт": coefficients,
-    "Абсолютний коефіцієнт": abs(coefficients)
+    "Feature": feature_names,
+    "Coefficient": coefficients,
+    "Absolute Coefficient": abs(coefficients)
 })
 
-# Сортуємо за величиною коефіцієнтів
+# Sort by coefficient magnitude
 importance = importance.sort_values(
-    by="Абсолютний коефіцієнт",
+    by="Absolute Coefficient",
     ascending=False
 )
 
-print("\nКоефіцієнти Logistic Regression:")
+print("\nLogistic Regression coefficients:")
 print(importance.to_string(index=False))

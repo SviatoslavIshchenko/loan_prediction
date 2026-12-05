@@ -1,19 +1,19 @@
 from predictor.ml_service import model, features, threshold
 
-print("Модель успішно завантажена!")
+print("Model loaded successfully!")
 
-print("\nТип моделі:")
+print("\nModel type:")
 print(type(model))
 
-print("\nКількість предикторів:")
+print("\nNumber of predictors:")
 print(len(features))
 
-print("\nСписок предикторів:")
+print("\nPredictor list:")
 for i, feature in enumerate(features, start=1):
     print(f"{i}. {feature}")
 
-print("\nПоріг класифікації:")
+print("\nClassification threshold:")
 print(threshold)
 
-print("\nЕтапи Pipeline:")
+print("\nPipeline steps:")
 print(model.named_steps.keys())
